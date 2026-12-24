@@ -86,6 +86,10 @@ from scipy.spatial import cKDTree
 from . import roman_gdc
 from .xymio import read_gdc_files, read_input_list
 
+# asdf2fits writes dates and times without quotes; astropy reads them
+# correctly but warns about every card
+warnings.filterwarnings("ignore", category=fits.verify.VerifyWarning)
+
 try:
     import smplotlib  # noqa: F401
 except ImportError:

@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# compiled Fortran
+fortran/bin/
+*.o
+*.mod
+
+# downloaded PSF/GDC library (calib_dir)
+lib/
+
+# pipeline products (keep data out of the repo)
+*.fits
+*.asdf
+*.part
+work/
+PID*/
+movers_*/
+sas_*/
+
+# local params files (params.in.example is the template)
+params.in
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/

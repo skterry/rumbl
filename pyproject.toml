@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rumbl"
+version = "0.1.0"
+description = "using Roman to Uncover Moving Bodies in Linked images"
+readme = "README.md"
+license = { file = "LICENSE" }
+classifiers = ["License :: OSI Approved :: GNU General Public License v3 (GPLv3)"]
+requires-python = ">=3.9"
+dependencies = ["numpy", "scipy", "astropy", "matplotlib", "requests", "tqdm"]
+
+[project.scripts]
+rumbl = "rumbl.pipeline:main"
+
+[tool.setuptools]
+packages = ["rumbl"]

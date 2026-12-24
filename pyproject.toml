@@ -1,22 +1,27 @@
 [build-system]
-requires = ["setuptools>=64"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "rumbl"
-version = "1.0.1"
+version = "1.0.2"
 description = "using Roman to Uncover Moving Bodies in Linked images"
 readme = "README.md"
-license = { file = "LICENSE" }
-classifiers = ["License :: OSI Approved :: GNU General Public License v3 (GPLv3)"]
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
+authors = [{ name = "Sean K. Terry" }]
 requires-python = ">=3.9"
 dependencies = ["numpy", "scipy", "astropy", "matplotlib", "requests", "tqdm"]
+
+[project.urls]
+Repository = "https://github.com/skterry/rumbl"
+Issues = "https://github.com/skterry/rumbl/issues"
 
 [project.scripts]
 rumbl = "rumbl.pipeline:main"
 
 [tool.setuptools]
-packages = ["rumbl"]
+packages = ["rumbl", "rumbl.fortran"]
 
 [tool.setuptools.package-data]
 rumbl = ["params.in.example", "fortran/Makefile", "fortran/README.md",

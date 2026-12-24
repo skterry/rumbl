@@ -10,12 +10,19 @@ it does not fit orbits (yet).
 `rumbl` needs Python 3.9 or newer, `gfortran` and `make`.
 
 ```bash
-git clone https://github.com/skterry/rumbl.git
-cd rumbl
-pip install -e .
+pip install rumbl
 ```
 
-The Fortran programs are compiled the first time a step needs them, and kept in `~/.cache/rumbl/`.
+The Fortran programs are compiled and kept in `~/.cache/rumbl/`.
+
+### Install from source
+
+If you want to edit the code or use the latest development versions:
+
+```bash
+git clone https://github.com/skterry/rumbl.git
+pip install -e ./rumbl
+```
 
 ## Run
 

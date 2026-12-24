@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rumbl"
-version = "0.1.0"
+version = "1.0.1"
 description = "using Roman to Uncover Moving Bodies in Linked images"
 readme = "README.md"
 license = { file = "LICENSE" }

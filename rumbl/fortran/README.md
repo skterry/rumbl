@@ -1,7 +1,7 @@
 # Fortran programs
 
-By Jay Anderson (STScI), GNU license. Built into `bin/` by `pip install -e .`
-or `make`.
+By Jay Anderson (STScI), GNU license. Compiled by `rumbl` on first
+use (see `rumbl/build.py`), or into `bin/` here by `make`.
 
 | program     | does                          | source                                          |
 |-------------|-------------------------------|-------------------------------------------------|

@@ -1,5 +1,6 @@
-# Build the Fortran programs:  make -C fortran
-# Binaries go in fortran/bin, where params.in looks for them by default.
+# Build the Fortran programs:  make -C rumbl/fortran
+# Binaries go in bin/.  rumbl runs this in a temporary copy of the sources
+# and keeps the programs in ~/.cache/rumbl (see rumbl/build.py).
 # rst1pass and asdf2fits are built without optimization, as Jay's own
 # build scripts do; xym2mat and xym2bar with -O2.
 FC      = gfortran

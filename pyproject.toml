@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=64"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -17,3 +17,7 @@ rumbl = "rumbl.pipeline:main"
 
 [tool.setuptools]
 packages = ["rumbl"]
+
+[tool.setuptools.package-data]
+rumbl = ["params.in.example", "fortran/Makefile", "fortran/README.md",
+         "fortran/*.F", "fortran/*.f", "fortran/*.f90", "fortran/*.c"]

@@ -6,7 +6,7 @@ build/
 dist/
 
 # compiled Fortran
-fortran/bin/
+**/fortran/bin/
 *.o
 *.mod
 

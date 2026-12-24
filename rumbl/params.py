@@ -23,7 +23,16 @@ import os
 import re
 from dataclasses import dataclass
 
+from .build import BIN_DIR, CACHE_DIR
+
 STEPS = ("fetch", "sourcefind", "align", "search")
+
+# Downloaded PSF/GDC files: lib/ in a clone of the repo, else (pip install
+# rumbl) in the cache directory.
+REPO_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LIB_DIR = os.path.join(
+    REPO_DIR if os.path.isfile(os.path.join(REPO_DIR, "pyproject.toml"))
+    else CACHE_DIR, "lib")
 
 
 @dataclass
@@ -53,23 +62,24 @@ PARAMETERS = {
                           "directory to save all files and outputs"),
 
     # --- external programs and calibration files ---------------------------
-    "asdf2fits": Parameter("fortran/bin/asdf2fits", "repo_path",
-                           "asdf2fits executable (default: built in the repo)"),
-    "rst1pass": Parameter("fortran/bin/rst1pass", "repo_path",
-                          "rst1pass executable (default: built in the repo)"),
-    "xym2mat": Parameter("fortran/bin/xym2mat", "repo_path",
-                         "xym2mat executable (default: built in the repo)"),
-    "xym2bar": Parameter("fortran/bin/xym2bar", "repo_path",
-                         "xym2bar executable (default: built in the repo)"),
+    "asdf2fits": Parameter(os.path.join(BIN_DIR, "asdf2fits"), "path",
+                           "asdf2fits executable (default: built on first use)"),
+    "rst1pass": Parameter(os.path.join(BIN_DIR, "rst1pass"), "path",
+                          "rst1pass executable (default: built on first use)"),
+    "xym2mat": Parameter(os.path.join(BIN_DIR, "xym2mat"), "path",
+                         "xym2mat executable (default: built on first use)"),
+    "xym2bar": Parameter(os.path.join(BIN_DIR, "xym2bar"), "path",
+                         "xym2bar executable (default: built on first use)"),
     "psf": Parameter("AUTO", "template",
                      "PSF file per detector: AUTO (download from "
                      "calib_url) or a path template"),
     "gdc": Parameter("AUTO", "template",
                      "STDGDC distortion file per detector: AUTO (download "
                      "from calib_url), a path template, or NONE"),
-    "calib_dir": Parameter("lib", "repo_path",
-                           "where AUTO PSF/GDC files are kept (default: "
-                           "lib/ in the repo, shared by all runs)"),
+    "calib_dir": Parameter(LIB_DIR, "path",
+                           "where AUTO PSF/GDC files are kept, shared by all "
+                           "runs (default: lib/ in a clone of the repo, else "
+                           "~/.cache/rumbl/lib)"),
     "calib_url": Parameter("https://www.stsci.edu/~jayander/RST1PASS/LIB/",
                            "str", "library the AUTO PSF/GDC files come from"),
 
@@ -139,7 +149,6 @@ PARAMETERS = {
 
 TRUE = {"yes", "true", "on", "1", "y", "t"}
 FALSE = {"no", "false", "off", "0", "n", "f"}
-REPO_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 class ParamError(ValueError):
@@ -184,7 +193,7 @@ def convert(key, text, base_dir):
             return parse_ints(text)
         if kind == "words":
             return [w for w in re.split(r"[,\s]+", text) if w]
-        if kind in ("path", "repo_path"):
+        if kind == "path":
             return resolve(text, base_dir)
         if kind == "template":
             if text.upper() in ("NONE", "AUTO"):
@@ -231,8 +240,6 @@ def read_params(filename):
             params[key] = given[key]
         elif p.default is None:
             raise ParamError(f"{filename}: {key} is required ({p.help})")
-        elif p.kind == "repo_path":
-            params[key] = resolve(p.default, REPO_DIR)
         else:
             params[key] = p.default
     check(params)

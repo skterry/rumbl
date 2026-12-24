@@ -44,8 +44,8 @@ def setup_logging(logfile):
 
 
 def template():
-    """The text of params.in.example (shipped with the repo)."""
-    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    """The text of params.in.example (shipped with the package)."""
+    here = os.path.dirname(os.path.abspath(__file__))
     with open(os.path.join(here, "params.in.example")) as f:
         return f.read()
 

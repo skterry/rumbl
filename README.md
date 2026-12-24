@@ -12,8 +12,10 @@ it does not fit orbits (yet).
 ```bash
 git clone https://github.com/skterry/rumbl.git
 cd rumbl
-pip install -e .       # the -e is needed; this also builds the Fortran programs
+pip install -e .
 ```
+
+The Fortran programs are compiled the first time a step needs them, and kept in `~/.cache/rumbl/`.
 
 ## Run
 
@@ -35,7 +37,7 @@ rumbl params.in                  # will run all steps in order
 rumbl params.in --steps search --detector 1,2
 ```
 
-Disk space: Large ASDF files are automatically removed with keep_asdf      = no, converted FITS images are approx. 67 MB (real*4 byte size). PSFs are less than 1 MB per file, Distortion Corrections (GDCs) are ~270 MB per file, these are downloaded once into `lib/` and re-used in subsequent runs.
+Disk space: Large ASDF files are automatically removed with keep_asdf      = no, converted FITS images are approx. 67 MB (real*4 byte size). PSFs are less than 1 MB per file, Distortion Corrections (GDCs) are ~270 MB per file, these are downloaded once into `lib/` in the clone (`~/.cache/rumbl/lib/` if `rumbl` was not installed from a clone) and re-used in subsequent runs.
 
 ## Results
 

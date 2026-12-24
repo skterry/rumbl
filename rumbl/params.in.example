@@ -22,7 +22,7 @@ work_dir       = .                 # directory to save all files and outputs
 # gdc = NONE: no distortion correction.
 psf = AUTO
 gdc = AUTO
-# calib_dir = lib                  # default: lib/ in the repo, shared by all runs
+# calib_dir = /path/to/lib         # default: lib/ in a clone of the repo, else ~/.cache/rumbl/lib
 # calib_url = https://www.stsci.edu/~jayander/RST1PASS/LIB/
 
 [fetch]
